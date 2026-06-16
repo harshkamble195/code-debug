@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugBuster - Enterprise Defect Tracking System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark">
+    <div class="portal-container">
+        <!-- Blur Decorative circles -->
+        <div class="portal-bg-decor portal-bg-decor-1"></div>
+        <div class="portal-bg-decor portal-bg-decor-2"></div>
+        
+        <main class="portal-card">
+            <header class="portal-header">
+                <div class="portal-logo">
+                    <img src="assets/logo.png" alt="BugBuster" style="width: 54px; height: 54px; border-radius: 12px; object-fit: cover;">
+                    <span>BugBuster</span>
+                </div>
+                <p class="portal-tagline">
+                    An enterprise-grade bug tracking system and workflow dashboard designed for software testing and development lifecycles.
+                </p>
+            </header>
+
+            <section>
+                <h2 class="role-select-title" style="margin-bottom: 24px;">Select Your Persona to Enter</h2>
+                <div class="portal-role-grid">
+                    <!-- Persona 1: QA Lead -->
+                    <div class="portal-role-card" data-role="Jessica Pearson">
+                        <div class="role-icon-box">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="role-card-title">QA Lead</h3>
+                        <p class="role-card-desc">
+                            Report defects, manage statuses, and oversee verification activities.
+                        </p>
+                        <span style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; margin-top: auto;">Enter as Jessica Pearson</span>
+                    </div>
+
+                    <!-- Persona 2: Developer -->
+                    <div class="portal-role-card" data-role="Sarah Connor">
+                        <div class="role-icon-box">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="role-card-title">Senior Developer</h3>
+                        <p class="role-card-desc">
+                            Diagnose defects, assign issues, update tickets, and submit code resolutions.
+                        </p>
+                        <span style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; margin-top: auto;">Enter as Sarah Connor</span>
+                    </div>
+
+                    <!-- Persona 3: Product Manager -->
+                    <div class="portal-role-card" data-role="Alex Mercer">
+                        <div class="role-icon-box">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="role-card-title">QA Engineer</h3>
+                        <p class="role-card-desc">
+                            Create bugs, document defect summaries, check analytics, and export logs.
+                        </p>
+                        <span style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; margin-top: auto;">Enter as Alex Mercer</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="portal-footer-txt">
+                <p>Built as a portfolio showcase. Fully client-side storage via <strong>HTML5 Local Storage</strong>.</p>
+                <p style="margin-top: 4px; font-size: 0.7rem;">Press <kbd style="background: rgba(255,255,255,0.1); padding: 1px 4px; border-radius: 3px;">?</kbd> anywhere inside the application to display keyboard shortcuts.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="js/storage.js"></script>
+    <script>
+        document.querySelectorAll('.portal-role-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const username = card.getAttribute('data-role');
+                const settings = window.Storage.getSettings();
+                settings.currentUser = username;
+                window.Storage.saveSettings(settings);
+                
+                // Set temporary session storage to display welcoming toast on dashboard.html load
+                sessionStorage.setItem('onboarding_welcome', 'true');
+                
+                // Redirect to Dashboard
+                window.location.href = 'dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>

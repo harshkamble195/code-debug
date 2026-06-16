@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BugBuster System</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- --- SIDEBAR LAYOUT --- -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="BugBuster" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
+                    <span>BugBuster</span>
+                </div>
+                <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="bugs.html">
+                        <i class="fas fa-tasks"></i>
+                        <span>Bugs Board</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <!-- Theme Toggle -->
+                <div class="theme-toggle-container">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle-checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Active Profile -->
+                <div class="user-profile-widget" title="Click to change profile/role">
+                    <div class="avatar">JP</div>
+                    <div class="user-info">
+                        <span class="user-name">Jessica Pearson</span>
+                        <span class="user-role">QA Lead</span>
+                    </div>
+                    <i class="fas fa-exchange-alt" style="margin-left: auto; font-size: 0.75rem; color: var(--text-muted);"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- --- MAIN CONTAINER --- -->
+        <div class="main-wrapper">
+            <!-- Header bar -->
+            <header class="header">
+                <div class="page-title-area">
+                    <h1>Defect Dashboard</h1>
+                    <p id="welcome-greeting">Welcome back, Jessica Pearson</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="global-search-input" placeholder="Search bugs / shortcuts..." aria-label="Search">
+                        <span class="keyboard-shortcut-hint">/</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-quick-create" onclick="window.location.href='bugs.html?action=create'">
+                        <i class="fas fa-plus"></i> Create Bug
+                        <span class="keyboard-shortcut-hint" style="background: rgba(255,255,255,0.2); border: none; color: #fff; margin-left: 4px;">C</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- KPI Cards Grid -->
+            <section class="dashboard-metrics">
+                <div class="glass-card metric-card">
+                    <div class="metric-icon bugs">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="metric-total">0</span>
+                        <span class="metric-label">Total Reported</span>
+                    </div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div class="metric-icon open">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="metric-open">0</span>
+                        <span class="metric-label">Open Bugs</span>
+                    </div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div class="metric-icon progress">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="metric-progress">0</span>
+                        <span class="metric-label">In Progress</span>
+                    </div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div class="metric-icon resolved">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="metric-resolved">0</span>
+                        <span class="metric-label">Resolved / Closed</span>
+                    </div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div class="metric-icon critical">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="metric-critical">0</span>
+                        <span class="metric-label">Critical Defects</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Widgets Grid -->
+            <div class="dashboard-grid">
+                <!-- Column 1: Recent Defect Widgets -->
+                <div class="glass-card">
+                    <div class="widget-header">
+                        <h2 class="widget-title"><i class="fas fa-list-ul"></i> Recent Bugs</h2>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="window.location.href='bugs.html'">
+                            View Board
+                        </button>
+                    </div>
+                    <div class="widget-body">
+                        <div class="recent-bugs-list" id="recent-bugs-container">
+                            <!-- Items populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: System Health Gauge & Recent Activity -->
+                <div class="glass-card" style="display: flex; flex-direction: column;">
+                    <div class="widget-header">
+                        <h2 class="widget-title"><i class="fas fa-stream"></i> Global Activity Log</h2>
+                    </div>
+                    <div class="widget-body" style="flex-grow: 1;">
+                        <div class="activity-timeline" id="dashboard-activity-container">
+                            <!-- Logs populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Summary Row -->
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                <!-- Component Health Progress Bar -->
+                <div class="glass-card">
+                    <div class="widget-header">
+                        <h2 class="widget-title"><i class="fas fa-cubes"></i> Component Defect Distribution</h2>
+                    </div>
+                    <div class="widget-body" id="component-health-container">
+                        <!-- Component stats populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Overview metrics gauge -->
+                <div class="glass-card" style="display: flex; align-items: center; justify-content: space-around; padding: 24px;">
+                    <div style="text-align: center;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 12px;">Resolution Progress</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 200px; margin: 0 auto 16px;">
+                            Percentage of bugs fixed relative to total complaints logged.
+                        </p>
+                        <span class="badge badge-low" id="resolution-rate-badge">0% Fixed</span>
+                    </div>
+
+                    <!-- Circular Progress SVG -->
+                    <div style="position: relative; width: 120px; height: 120px;">
+                        <svg width="120" height="120" viewBox="0 0 120 120" class="progress-ring">
+                            <circle cx="60" cy="60" r="50" stroke="var(--border-color)" stroke-width="8" fill="transparent"/>
+                            <circle id="progress-circle-fill" cx="60" cy="60" r="50" stroke="var(--color-low)" stroke-width="8" fill="transparent"
+                                    stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" style="transition: stroke-dashoffset 0.8s ease;"/>
+                        </svg>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700;" id="resolution-rate-text">
+                            0%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger welcome notification if onboarding
+            if (sessionStorage.getItem('onboarding_welcome') === 'true') {
+                const settings = window.Storage.getSettings();
+                window.showToast(
+                    'Welcome!', 
+                    `Welcome to BugBuster, ${settings.currentUser}! You are running as a ${window.Storage.getUsers().find(u => u.name === settings.currentUser)?.role || 'User'}.`,
+                    'success'
+                );
+                sessionStorage.removeItem('onboarding_welcome');
+            }
+
+            loadDashboardStats();
+            
+            // Search redirect handler
+            const searchInput = document.getElementById('global-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const query = encodeURIComponent(searchInput.value.trim());
+                        if (query) {
+                            window.location.href = `bugs.html?q=${query}`;
+                        }
+                    }
+                });
+            }
+        });
+
+        function loadDashboardStats() {
+            const bugs = window.Storage.getBugs();
+            const logs = window.Storage.getLogs();
+            const settings = window.Storage.getSettings();
+
+            // Set greeting name
+            const activeUser = window.Storage.getUsers().find(u => u.name === settings.currentUser);
+            if (activeUser) {
+                document.getElementById('welcome-greeting').textContent = `Running workspace as ${activeUser.name} (${activeUser.role})`;
+            }
+
+            // --- CALCULATE METRICS ---
+            const total = bugs.length;
+            const open = bugs.filter(b => b.status === 'Open').length;
+            const inProgress = bugs.filter(b => b.status === 'In Progress').length;
+            const resolved = bugs.filter(b => b.status === 'Resolved' || b.status === 'Closed').length;
+            const critical = bugs.filter(b => b.priority === 'Critical' && b.status !== 'Closed').length;
+
+            // Render stats
+            document.getElementById('metric-total').textContent = total;
+            document.getElementById('metric-open').textContent = open;
+            document.getElementById('metric-progress').textContent = inProgress;
+            document.getElementById('metric-resolved').textContent = resolved;
+            document.getElementById('metric-critical').textContent = critical;
+
+            // --- RESOLUTION RATE GAUGE ---
+            const resolutionRate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+            document.getElementById('resolution-rate-badge').textContent = `${resolutionRate}% Resolved`;
+            document.getElementById('resolution-rate-text').textContent = `${resolutionRate}%`;
+
+            // SVG Progress offset calculation
+            const circle = document.getElementById('progress-circle-fill');
+            if (circle) {
+                const radius = 50;
+                const circumference = 2 * Math.PI * radius; // 314.16
+                const offset = circumference - (resolutionRate / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            }
+
+            // --- RECENT BUGS WIDGET ---
+            const recentBugsContainer = document.getElementById('recent-bugs-container');
+            recentBugsContainer.innerHTML = '';
+            
+            // Sort by reported date or parse numerical ID
+            const sortedBugs = [...bugs].sort((a, b) => {
+                const numA = parseInt(a.id.split('-')[1]);
+                const numB = parseInt(b.id.split('-')[1]);
+                return numB - numA; // Latest first
+            }).slice(0, 5);
+
+            if (sortedBugs.length === 0) {
+                recentBugsContainer.innerHTML = '<div class="empty-table-state"><i class="fas fa-check-circle"></i><span>No bugs reported in system.</span></div>';
+            } else {
+                sortedBugs.forEach(bug => {
+                    const item = document.createElement('div');
+                    item.className = 'recent-bug-item';
+                    item.setAttribute('onclick', `window.location.href='bugs.html?id=${bug.id}'`);
+                    
+                    let priorityBadge = '';
+                    if (bug.priority === 'Low') priorityBadge = '<span class="badge badge-low">Low</span>';
+                    else if (bug.priority === 'Medium') priorityBadge = '<span class="badge badge-medium">Medium</span>';
+                    else if (bug.priority === 'High') priorityBadge = '<span class="badge badge-high">High</span>';
+                    else if (bug.priority === 'Critical') priorityBadge = '<span class="badge badge-critical">Critical</span>';
+
+                    let statusBadge = '';
+                    if (bug.status === 'Open') statusBadge = '<span class="badge badge-open">Open</span>';
+                    else if (bug.status === 'In Progress') statusBadge = '<span class="badge badge-inprogress">In Progress</span>';
+                    else if (bug.status === 'Testing') statusBadge = '<span class="badge badge-testing">Testing</span>';
+                    else if (bug.status === 'Resolved') statusBadge = '<span class="badge badge-resolved">Resolved</span>';
+                    else if (bug.status === 'Closed') statusBadge = '<span class="badge badge-closed">Closed</span>';
+
+                    item.innerHTML = `
+                        <div class="bug-summary-info">
+                            <div class="bug-meta-row">
+                                <span class="bug-id-tag">${bug.id}</span>
+                                <span class="bug-date-txt">${bug.dateReported}</span>
+                            </div>
+                            <span class="bug-title-txt" title="${bug.title}">${bug.title}</span>
+                        </div>
+                        <div class="bug-badges-row">
+                            ${priorityBadge}
+                            ${statusBadge}
+                        </div>
+                    `;
+                    recentBugsContainer.appendChild(item);
+                });
+            }
+
+            // --- GLOBAL ACTIVITY TIMELINE ---
+            const activityContainer = document.getElementById('dashboard-activity-container');
+            activityContainer.innerHTML = '';
+
+            const recentLogs = logs.slice(0, 7);
+            if (recentLogs.length === 0) {
+                activityContainer.innerHTML = '<span>No activity recorded yet.</span>';
+            } else {
+                recentLogs.forEach(log => {
+                    const item = document.createElement('div');
+                    item.className = 'activity-item';
+                    
+                    let markerClass = 'update';
+                    let markerIcon = 'fa-pencil-alt';
+                    if (log.type === 'create') { markerClass = 'create'; markerIcon = 'fa-plus'; }
+                    else if (log.type === 'status_change') { markerClass = 'status_change'; markerIcon = 'fa-exchange-alt'; }
+                    else if (log.type === 'comment') { markerClass = 'comment'; markerIcon = 'fa-comment'; }
+                    else if (log.type === 'delete') { markerClass = 'delete'; markerIcon = 'fa-trash'; }
+
+                    // Calculate time difference
+                    const timeAgo = formatTimeAgo(log.timestamp);
+
+                    item.innerHTML = `
+                        <div class="activity-marker ${markerClass}">
+                            <i class="fas ${markerIcon}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <span class="activity-title">${log.user} <span style="font-weight: normal; color: var(--text-secondary);">${log.details}</span></span>
+                            <span class="activity-desc" style="font-size:0.8rem; font-family:monospace; color:var(--primary-color); cursor:pointer;" onclick="window.location.href='bugs.html?id=${log.bugId}'">${log.bugId}: ${log.bugTitle}</span>
+                            <span class="activity-time">${timeAgo}</span>
+                        </div>
+                    `;
+                    activityContainer.appendChild(item);
+                });
+            }
+
+            // --- COMPONENT defect distribution ---
+            const componentContainer = document.getElementById('component-health-container');
+            componentContainer.innerHTML = '';
+            
+            const modules = window.Storage.getModules();
+            // Count bugs in each module
+            const moduleCounts = {};
+            modules.forEach(m => moduleCounts[m] = 0);
+            bugs.forEach(bug => {
+                if (moduleCounts[bug.module] !== undefined) {
+                    moduleCounts[bug.module]++;
+                }
+            });
+
+            // Find highest count for percentage scaling
+            const maxCount = Math.max(...Object.values(moduleCounts), 1);
+
+            modules.forEach(mod => {
+                const count = moduleCounts[mod];
+                const pct = Math.round((count / maxCount) * 100);
+
+                const item = document.createElement('div');
+                item.style.marginBottom = '16px';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 500;">
+                        <span>${mod}</span>
+                        <span style="color: var(--text-secondary);">${count} ${count === 1 ? 'bug' : 'bugs'}</span>
+                    </div>
+                    <div class="progress-bar-container" style="margin-top: 4px; height: 6px;">
+                        <div class="progress-bar-fill" style="width: ${pct}%; background-color: ${getModuleColor(mod)};"></div>
+                    </div>
+                `;
+                componentContainer.appendChild(item);
+            });
+        }
+
+        function getModuleColor(mod) {
+            const colors = {
+                'Authentication': '#8b5cf6',
+                'Billing': '#ff7a00',
+                'Dashboard': '#3b82f6',
+                'Analytics': '#10b981',
+                'API': '#ef4444',
+                'UI/UX': '#ec4899',
+                'Notifications': '#6b7280'
+            };
+            return colors[mod] || '#6b7280';
+        }
+
+        function formatTimeAgo(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diffMs = now - date;
+            
+            // Just in case of minor local time drifts
+            if (diffMs < 0) return 'Just now';
+
+            const diffMins = Math.floor(diffMs / 60000);
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            
+            const diffHours = Math.floor(diffMins / 60);
+            if (diffHours < 24) return `${diffHours}h ago`;
+
+            const diffDays = Math.floor(diffHours / 24);
+            if (diffDays === 1) return 'Yesterday';
+            return `${diffDays} days ago`;
+        }
+    </script>
+</body>
+</html>
